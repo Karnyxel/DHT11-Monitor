@@ -1,67 +1,92 @@
----
+# 🌡️ Monitoreo de Temperatura y Humedad Ambiental (DHT11-Monitor)
 
-### 🌡️ DTH11-Monitor
+Este proyecto es una solución completa para el monitoreo en tiempo real de temperatura y humedad ambiental. Combina la recolección de datos por hardware con un sensor DHT11 conectado a una placa Arduino, y una robusta aplicación de escritorio desarrollada en Java para la visualización, registro y análisis de la información.
 
-Este proyecto es una solución completa para el monitoreo en tiempo real de temperatura y humedad ambiental. Utiliza un sensor DHT11 conectado a una placa Arduino para la recolección de datos, y una aplicación de escritorio desarrollada en Java para la visualización, registro y análisis de la información. La aplicación de escritorio, construida con la biblioteca Swing, ofrece una interfaz de usuario intuitiva para interactuar con el dispositivo.
+## ✨ Características Principales
 
----
+* **Monitoreo en Tiempo Real**: Muestra la temperatura y la humedad en tiempo real, recibiendo datos del sensor DHT11 a través de la comunicación serial.
+* **Visualización Gráfica**: La interfaz incluye un panel gráfico que traza los valores de temperatura (°C) y humedad (%) en tiempo real, con líneas de colores para una fácil diferenciación.
+* **Control de Actuadores**: Permite al usuario controlar un LED (como actuador de prueba) conectado al pin 13 del Arduino directamente desde la aplicación de escritorio.
+* **Registro de Eventos (Log)**: Un panel de registro captura y muestra el estado de la conexión, los datos recibidos y los mensajes de error del sensor.
+* **Manejo de Conexiones**: Lógica implementada para la reconexión automática en caso de que se pierda la comunicación con la placa Arduino.
+* **Exportación de Datos**: Permite exportar el historial de datos de los sensores a un archivo CSV para su posterior análisis o registro.
 
-### ✨ Características Principales
+## 💻 Componentes y Tecnologías
 
-* [cite_start]**Monitoreo en Tiempo Real**: Muestra la temperatura y la humedad en tiempo real, recibiendo datos del sensor DHT11 a través de la comunicación serial[cite: 1, 10].
-* [cite_start]**Visualización Gráfica**: La interfaz incluye un panel gráfico que traza los valores de temperatura (°C) y humedad (%) en tiempo real, con líneas de colores para una fácil diferenciación[cite: 7].
-* [cite_start]**Control del Dispositivo**: Permite al usuario controlar un LED conectado al pin 13 del Arduino desde la aplicación de escritorio[cite: 4, 10].
-* [cite_start]**Registro de Eventos (Log)**: Un panel de registro captura y muestra el estado de la conexión, los datos recibidos y los mensajes de error del sensor en diferentes colores para una mejor lectura[cite: 1, 9].
-* [cite_start]**Manejo de Conexiones**: La aplicación cuenta con lógica para la reconexión automática en caso de que se pierda la comunicación con la placa Arduino[cite: 1].
-* [cite_start]**Exportación de Datos**: Permite exportar el historial de datos de los sensores a un archivo CSV para su posterior análisis o registro[cite: 1].
+| Componente | Descripción | Tecnología |
+| :--- | :--- | :--- |
+| **Backend (Desktop)** | Aplicación de escritorio para la visualización y control. | **Java (JDK 8+)**, **Swing** |
+| **Comunicación** | Envío de datos entre la aplicación y el hardware. | **Comunicación Serial**, Librería `jSerialComm` o `RXTXcomm` |
+| **Hardware** | Recolección de datos ambientales. | **Arduino UNO** (o compatible), **Sensor DHT11** |
+| **Gráficos** | Representación visual de los datos históricos. | Librería de gráficos para Java. |
 
----
+## 🛠️ Requisitos del Proyecto
 
-### 🛠️ Requisitos del Proyecto
-
-#### Hardware
+### 1. Hardware
 
 * Placa Arduino (ej. Arduino UNO).
 * Sensor de Temperatura y Humedad DHT11.
-* LED.
-* Resistencia de 220 Ohm.
-* Cables de conexión.
-* Cable USB para la conexión entre el Arduino y la computadora.
+* LED y Resistencia de 220 Ohm (para la función de control).
+* Cables de conexión y Cable USB para la PC.
 
-#### Software
+### 2. Software (Java)
 
-* **Arduino IDE**: Para compilar y cargar el código en la placa Arduino.
-* **Software de Java**:
-    * **JDK (Java Development Kit)**: Versión 8 o superior.
-    * **Entorno de Desarrollo (IDE)**: Se recomienda un IDE como NetBeans o Eclipse para trabajar con el código Java.
-    * **Librerías de Comunicación Serial**: El proyecto requiere una librería de comunicación serial para Java, como `RXTXcomm` o `jSerialComm`, para establecer la conexión entre la aplicación y el Arduino.
+* **JDK (Java Development Kit)**: Versión 8 o superior.
+* **IDE**: NetBeans, Eclipse, o IntelliJ (recomendado).
+* **Librería Serial**: Se requiere una librería de comunicación serial de Java (`RXTXcomm` o `jSerialComm`).
 
----
+### 3. Software (Arduino)
 
-### 📂 Estructura del Proyecto
+* **Arduino IDE**.
+* Librería `DHT sensor library` (se instala desde el Gestor de Librerías del IDE).
 
-* **`SensorHumedadTemeraturaArduino.ino`**: Código para el Arduino que lee los datos del sensor DHT11 y los envía a través del puerto serial. [cite_start]También gestiona el encendido y apagado de un LED[cite: 10].
-* [cite_start]**`Main.java`**: El punto de entrada principal de la aplicación de escritorio[cite: 2].
-* **`Controlador.java`**: La clase central del proyecto. [cite_start]Gestiona la lógica de la aplicación, el procesamiento de los datos seriales y las interacciones del usuario a través de la interfaz gráfica[cite: 1].
-* [cite_start]**`PanelControl.java`**: Panel de la interfaz de usuario que contiene los botones para controlar el monitoreo y las funciones de exportación[cite: 4].
-* [cite_start]**`PanelDatos.java`**: Panel que muestra los valores numéricos de temperatura y humedad en tiempo real y el estado de la conexión[cite: 5].
-* [cite_start]**`PanelGrafico.java`**: Panel que dibuja el gráfico de líneas con los datos históricos de temperatura y humedad[cite: 7].
-* [cite_start]**`PanelHumedad.java`**: Componente de la interfaz de usuario que muestra específicamente los datos de humedad[cite: 8].
-* [cite_start]**`PanelLog.java`**: Panel dedicado a la visualización de los mensajes de registro y errores[cite: 9].
+## 📂 Estructura del Proyecto
+
+El repositorio está organizado en dos secciones principales:
+
+| Ruta | Descripción | Archivos Clave |
+| :--- | :--- | :--- |
+| `Arduino/` | Contiene el código fuente que se carga en la placa Arduino. | **`SensorHumedadTemeraturaArduino.ino`** |
+| `src/main/java/` | Contiene el código fuente de la aplicación de escritorio en Java. | `Main.java`, `Controlador.java` |
 
 ---
 
-### 🚀 Instrucciones de Uso
+### 💡 Código Fuente de Arduino
 
-1.  **Configuración del Arduino**:
-    * Instala la librería `DHT sensor library` en el Arduino IDE.
-    * Abre el archivo `SensorHumedadTemeraturaArduino.ino` en el Arduino IDE.
-    * Conecta el circuito y el Arduino a tu computadora.
-    * Sube el código a la placa.
-2.  **Ejecución de la Aplicación Java**:
-    * Abre el proyecto en tu IDE de Java (ej. NetBeans).
-    * Verifica que el puerto serial en el código `Controlador.java` (`private final String PUERTO_ARDUINO = "COM5";`) coincida con el puerto al que está conectado tu Arduino.
-    * Ejecuta la clase `Main.java` para iniciar la aplicación.
-3.  **Monitoreo y Control**:
-    * Una vez iniciada la aplicación, se conectará automáticamente al Arduino y comenzará a recibir datos.
-    * Utiliza los botones de la interfaz para iniciar, detener, exportar datos o controlar el LED del Arduino.
+El código encargado de interactuar directamente con el sensor DHT11 y la comunicación serial se encuentra en:
+
+[`SensorHumedadTemeraturaArduino.ino`](https://github.com/Karnyxel/test/blob/main/Arduino/SensorHumedadTemeraturaArduino/SensorHumedadTemeraturaArduino.ino)
+
+Este *sketch* realiza las siguientes funciones:
+
+1.  Inicializa la comunicación serial a **9600 baudios**.
+2.  Configura el pin del LED (Pin 13).
+3.  Lee periódicamente los valores de temperatura y humedad del DHT11.
+4.  Formatea y envía los datos (humedad y temperatura) por el puerto serial a la aplicación Java.
+5.  Recibe comandos de la aplicación Java para encender o apagar el LED.
+
+---
+
+## 🚀 Instrucciones de Uso
+
+### 1. Configuración del Hardware (Arduino)
+
+1.  Abre el archivo [`SensorHumedadTemeraturaArduino.ino`](https://github.com/Karnyxel/test/blob/main/Arduino/SensorHumedadTemeraturaArduino/SensorHumedadTemeraturaArduino.ino) en el Arduino IDE.
+2.  Asegúrate de tener instalada la librería **`DHT sensor library`**.
+3.  Conecta tu Arduino y el circuito (DHT11, LED) a tu computadora.
+4.  Sube el código a la placa.
+
+### 2. Ejecución de la Aplicación Java
+
+1.  Abre el proyecto en tu IDE de Java (NetBeans, etc.).
+2.  **Ajusta el Puerto Serial**: Edita la variable `PUERTO_ARDUINO` en la clase `Controlador.java` para que coincida con el puerto al que está conectado tu Arduino (ej. `COM5` en Windows o `/dev/ttyUSB0` en Linux/Mac).
+3.  Ejecuta la clase principal (`Main.java`).
+4.  Utiliza la interfaz para iniciar, detener el monitoreo, exportar datos o controlar el LED.
+
+## 🤝 Contribución
+
+¡Las contribuciones son bienvenidas! Si deseas mejorar el proyecto, considera abrir un *Issue* o enviar un *Pull Request*.
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia **MIT**. Consulta el archivo [`LICENSE`](./LICENSE) para más detalles.
