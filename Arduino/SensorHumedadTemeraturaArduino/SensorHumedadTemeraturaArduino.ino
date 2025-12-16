@@ -14,7 +14,6 @@ void setup() {
 }
 
 void loop() {
-  // Leer comandos desde Java
   if (Serial.available() > 0) {
     String command = Serial.readStringUntil('\n');
     command.trim();
@@ -26,7 +25,6 @@ void loop() {
     }
   }
 
-  // Enviar datos del sensor (como antes)
   delay(2000);
   float h = dht.readHumidity();
   float t = dht.readTemperature();
